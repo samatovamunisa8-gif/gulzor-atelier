@@ -1897,3 +1897,23 @@ textarea:focus-visible {
     grid-template-columns: 108px 1fr 52px;
   }
 }
+
+/* Browser QA visual polish */
+.preview-stage.is-compact {
+  background: #f5efe6;
+}
+
+.flower-name {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.24;
+}
+
+@media (min-width: 960px) {
+  .chip-strip {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}

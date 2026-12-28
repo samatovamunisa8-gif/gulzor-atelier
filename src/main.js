@@ -570,7 +570,7 @@ function renderFlowersTab(container, totals) {
   const strip = el('div', { className: 'preset-strip' });
   for (const preset of PRESETS) {
     const pSvg = getCachedPresetSvg(preset, state.catalog.papers, state.catalog.vases);
-    const pTot = calculateOrderTotals({ ...preset, extraIds: [] }, state.catalog, state.settings);
+    const pTot = calculateOrderTotals(preset, state.catalog, state.settings);
     strip.appendChild(el('button', {
       className: `preset-card ${state.lastPresetId === preset.id ? 'is-active' : ''}`,
       'aria-pressed': state.lastPresetId === preset.id,
@@ -578,7 +578,7 @@ function renderFlowersTab(container, totals) {
     }, [
       el('div', { className: 'preset-thumb', trustedSvg: pSvg }),
       el('div', { className: 'preset-name', text: preset.title }),
-      el('div', { className: 'preset-meta tabular', text: `${preset.subtitle} · ${formatUZS(pTot.flowerSubtotal + (preset.presentationMode === 'vase' ? pTot.vasePrice : pTot.paperPrice))}` }),
+      el('div', { className: 'preset-meta tabular', text: `${preset.subtitle} · ${formatUZS(pTot.total)}` }),
     ]));
   }
   presetBlock.appendChild(strip);
